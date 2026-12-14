@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@+id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.personalintraplassas.ui.home.HomeFragment"
+        android:label="@string/title_inicio"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_turnos"
+        android:name="com.example.personalintraplassas.ui.turnos.TurnosFragment"
+        android:label="@string/title_turnos"
+        tools:layout="@layout/fragment_turnos" />
+
+    <fragment
+        android:id="@+id/navigation_solicitar"
+        android:name="com.example.personalintraplassas.ui.solicitar.SolicitarFragment"
+        android:label="@string/title_solicitar"
+        tools:layout="@layout/fragment_solicitar">
+        <argument
+            android:name="selectedRequestType"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_tramites"
+        android:name="com.example.personalintraplassas.ui.tramites.TramitesFragment"
+        android:label="@string/title_tramites"
+        tools:layout="@layout/fragment_tramites" />
+
+    <fragment
+        android:id="@+id/navigation_asistente"
+        android:name="com.example.personalintraplassas.ui.asistente.AsistenteFragment"
+        android:label="@string/title_asistente"
+        tools:layout="@layout/fragment_asistente" />
+
+    <fragment
+        android:id="@+id/navigation_module_placeholder"
+        android:name="com.example.personalintraplassas.ui.modules.ModuleFragment"
+        android:label="@string/home_modules_title"
+        tools:layout="@layout/fragment_module_placeholder">
+        <argument
+            android:name="moduleTitle"
+            app:argType="string" />
+        <argument
+            android:name="moduleKey"
+            android:defaultValue=""
+            app:argType="string" />
+    </fragment>
+
+</navigation>

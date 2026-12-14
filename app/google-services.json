@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "897502559260",
+    "project_id": "intraplas-empleado",
+    "storage_bucket": "intraplas-empleado.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:897502559260:android:0e47935c194346ad95f3d9",
+        "android_client_info": {
+          "package_name": "com.intraplas.empleado"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyApjC3RWwnS7GOYtCF6ru7jfdzGJa2w1B4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

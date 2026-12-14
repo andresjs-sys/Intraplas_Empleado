@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- Board -->
+    <path
+        android:fillColor="#C28E5C"
+        android:pathData="M6,4.5h12A1.5,1.5 0,0 1,19.5 6v14a1.5,1.5 0,0 1,-1.5 1.5H6A1.5,1.5 0,0 1,4.5 20V6A1.5,1.5 0,0 1,6 4.5z" />
+    <!-- Paper -->
+    <path
+        android:fillColor="#F8FAFC"
+        android:pathData="M7,7h10v12.5H7z" />
+    <!-- Clip -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M9.5,3h5v2.8h-5z" />
+    <!-- Lines on paper -->
+    <path
+        android:fillColor="#94A3B8"
+        android:pathData="M9,10h6v1.2H9zM9,13h6v1.2H9zM9,16h4v1.2H9z" />
+</vector>

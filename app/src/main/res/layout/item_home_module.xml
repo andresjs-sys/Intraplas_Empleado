@@ -29,6 +29,14 @@
             android:importantForAccessibility="no"
             android:textSize="20sp" />
 
+        <ImageView
+            android:id="@+id/iv_module_image"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
         <TextView
             android:id="@+id/tv_module_title"
             android:layout_width="match_parent"

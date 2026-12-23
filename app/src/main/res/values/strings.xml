@@ -27,6 +27,11 @@
     <string name="home_sample_data_notice">Datos de ejemplo, aún no conectados a información real.</string>
     <string name="home_modules_title">Mis módulos</string>
     <string name="home_open_module">Abrir módulo %1$s</string>
+    <string name="home_module_catalog_loading">Actualizando módulos…</string>
+    <string name="home_module_catalog_error">No se pudo actualizar el catálogo; se muestran los módulos base.</string>
+    <string name="home_module_catalog_http_error">El backend respondió HTTP %1$d; revisa la configuración del servidor.</string>
+    <string name="home_module_catalog_disallowed_host">Django rechazó la IP de este dispositivo (HTTP %1$d). Agrégala a DJANGO_ALLOWED_HOSTS.</string>
+    <string name="home_module_catalog_empty">No hay módulos activos disponibles.</string>
     <string name="module_vacaciones">Vacaciones</string>
     <string name="module_permiso">Permiso</string>
     <string name="module_incapacidad">Incapacidad</string>
@@ -41,7 +46,9 @@
     <string name="module_comites">Comités</string>
     <string name="module_mis_datos">Mis datos</string>
     <string name="module_documentos">Documentos</string>
+    <string name="module_comunicados">Comunicados</string>
     <string name="module_placeholder_message">Este módulo estará disponible próximamente.</string>
+    <string name="module_content_empty_message">Este módulo todavía no tiene contenido publicado.</string>
     <string name="module_back_home">← Inicio</string>
     <string name="module_demo_data_notice">Datos de demostración; todavía no están conectados a información real.</string>
     <string name="module_payroll_title">💵 Desprendibles de nómina</string>

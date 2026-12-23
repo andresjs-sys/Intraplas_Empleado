@@ -2,6 +2,7 @@ package com.example.personalintraplassas.data.remote
 
 import android.content.Context
 import android.content.pm.ApplicationInfo
+import com.example.personalintraplassas.BuildConfig
 import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import okhttp3.Response
@@ -24,6 +25,9 @@ object RetrofitClient {
     @Volatile
     private var turnosApiService: TurnosApiService? = null
 
+    @Volatile
+    private var moduleCatalogApiService: ModuleCatalogApiService? = null
+
     fun getAuthApiService(context: Context): AuthApiService {
         return authApiService ?: synchronized(this) {
             authApiService ?: buildRetrofit(context.applicationContext)
@@ -34,13 +38,29 @@ object RetrofitClient {
 
     fun getTurnosApiService(context: Context): TurnosApiService {
         return turnosApiService ?: synchronized(this) {
-            turnosApiService ?: buildRetrofit(context.applicationContext)
+            turnosApiService ?: buildRetrofit(context.applicationContext, BASE_URL, true)
                 .create(TurnosApiService::class.java)
                 .also { turnosApiService = it }
         }
     }
 
-    private fun buildRetrofit(appContext: Context): Retrofit {
+    fun getModuleCatalogApiService(context: Context): ModuleCatalogApiService {
+        return moduleCatalogApiService ?: synchronized(this) {
+            moduleCatalogApiService ?: buildRetrofit(
+                context.applicationContext,
+                BuildConfig.MODULES_API_BASE_URL,
+                useDualNetworkFallback = false,
+            )
+                .create(ModuleCatalogApiService::class.java)
+                .also { moduleCatalogApiService = it }
+        }
+    }
+
+    private fun buildRetrofit(
+        appContext: Context,
+        baseUrl: String = BASE_URL,
+        useDualNetworkFallback: Boolean = true,
+    ): Retrofit {
         val isDebuggable = (appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
         val loggingInterceptor = HttpLoggingInterceptor().apply {
             level = if (isDebuggable) {
@@ -50,8 +70,11 @@ object RetrofitClient {
             }
         }
 
-        val okHttpClient = OkHttpClient.Builder()
-            .addInterceptor(DualNetworkInterceptor())
+        val clientBuilder = OkHttpClient.Builder()
+        if (useDualNetworkFallback) {
+            clientBuilder.addInterceptor(DualNetworkInterceptor())
+        }
+        val okHttpClient = clientBuilder
             .addInterceptor(loggingInterceptor)
             .connectTimeout(20, TimeUnit.SECONDS)
             .readTimeout(20, TimeUnit.SECONDS)
@@ -59,7 +82,7 @@ object RetrofitClient {
             .build()
 
         return Retrofit.Builder()
-            .baseUrl(BASE_URL)
+            .baseUrl(baseUrl)
             .client(okHttpClient)
             .addConverterFactory(GsonConverterFactory.create())
             .build()

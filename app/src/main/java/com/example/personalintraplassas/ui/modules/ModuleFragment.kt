@@ -25,6 +25,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.view.setPadding
 import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import coil.load
 import com.example.personalintraplassas.R
 import com.example.personalintraplassas.databinding.FragmentModulePlaceholderBinding
 import com.google.android.material.button.MaterialButton
@@ -78,7 +79,38 @@ class ModuleFragment : Fragment() {
             KEY_DISCOUNTS -> renderDiscountsModule()
             KEY_COMMITTEES -> renderCommitteesModule()
             KEY_PERSONAL_DATA -> renderPersonalDataModule()
+            KEY_CONTENT -> renderContentModule()
             else -> addText(binding.moduleContent, R.string.module_unknown)
+        }
+    }
+
+    private fun renderContentModule() {
+        val title = arguments?.getString(ARG_MODULE_TITLE).orEmpty()
+        val description = arguments?.getString(ARG_MODULE_DESCRIPTION).orEmpty()
+        val imageUrl = arguments?.getString(ARG_MODULE_IMAGE_URL).orEmpty()
+        if (title.isNotBlank()) {
+            addText(binding.moduleContent, title, top = 8, size = 16, bold = true)
+        }
+        if (imageUrl.isNotBlank()) {
+            val image = android.widget.ImageView(requireContext()).apply {
+                scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                contentDescription = title
+            }
+            binding.moduleContent.addView(
+                image,
+                LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    dp(180),
+                ).apply {
+                    topMargin = dp(8)
+                },
+            )
+            image.load(imageUrl)
+        }
+        if (description.isNotBlank()) {
+            addText(binding.moduleContent, description, top = 8, size = 12)
+        } else if (imageUrl.isBlank()) {
+            addText(binding.moduleContent, R.string.module_content_empty_message, top = 8)
         }
     }
 
@@ -800,7 +832,11 @@ class ModuleFragment : Fragment() {
     companion object {
         const val ARG_MODULE_TITLE = "moduleTitle"
         const val ARG_MODULE_KEY = "moduleKey"
+        const val ARG_MODULE_DESCRIPTION = "moduleDescription"
+        const val ARG_MODULE_IMAGE_URL = "moduleImageUrl"
+        const val ARG_MODULE_CATALOG_KEY = "moduleCatalogKey"
 
+        const val KEY_CONTENT = "content"
         const val KEY_CERTIFICATE = "certificate"
         const val KEY_PAYSLIPS = "payslips"
         const val KEY_DOCUMENTS = "documents"

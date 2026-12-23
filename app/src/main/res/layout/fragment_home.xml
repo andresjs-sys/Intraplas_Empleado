@@ -218,6 +218,28 @@
             android:columnCount="4"
             android:useDefaultMargins="false" />
 
+        <TextView
+            android:id="@+id/tv_module_catalog_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textColor="@color/nav_text_inactive"
+            android:textSize="10sp"
+            android:visibility="gone"
+            tools:text="@string/home_module_catalog_error" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_retry_module_catalog"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:minHeight="36dp"
+            android:text="@string/retry"
+            android:textAllCaps="false"
+            android:textSize="11sp"
+            android:visibility="gone"
+            app:backgroundTint="@color/header_background"
+            app:cornerRadius="8dp" />
+
     </LinearLayout>
 
 </androidx.core.widget.NestedScrollView>

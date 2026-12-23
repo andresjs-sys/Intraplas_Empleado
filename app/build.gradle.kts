@@ -3,6 +3,12 @@ plugins {
     alias(libs.plugins.kotlin.android)
 }
 
+val configuredModulesApiBaseUrl = providers.gradleProperty("modulesApiBaseUrl")
+    .orElse("http://181.48.114.84:5001/")
+    .get()
+val modulesApiBaseUrl = configuredModulesApiBaseUrl
+    .let { if (it.endsWith("/")) it else "$it/" }
+
 android {
     namespace = "com.example.personalintraplassas"
     compileSdk = 36
@@ -15,6 +21,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "MODULES_API_BASE_URL", "\"$modulesApiBaseUrl\"")
     }
 
     buildTypes {
@@ -34,6 +41,7 @@ android {
         jvmTarget = "11"
     }
     buildFeatures {
+        buildConfig = true
         viewBinding = true
     }
 }
@@ -53,6 +61,7 @@ dependencies {
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)
     implementation(libs.okhttp.logging.interceptor)
+    implementation(libs.coil)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
